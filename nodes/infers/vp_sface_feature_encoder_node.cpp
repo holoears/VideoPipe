@@ -52,11 +52,11 @@ namespace vp_nodes {
         for (auto& i : frame_meta->face_targets) {
             // align and crop
             float face_keypoints[5][2] = 
-                {{i->key_points[0].first, i->key_points[0].second}, 
-                 {i->key_points[1].first, i->key_points[1].second}, 
-                 {i->key_points[2].first, i->key_points[2].second}, 
-                 {i->key_points[3].first, i->key_points[3].second}, 
-                 {i->key_points[4].first, i->key_points[4].second}};
+                {{static_cast<float>(i->key_points[0].first), static_cast<float>(i->key_points[0].second)},
+                 {static_cast<float>(i->key_points[1].first), static_cast<float>(i->key_points[1].second)},
+                 {static_cast<float>(i->key_points[2].first), static_cast<float>(i->key_points[2].second)},
+                 {static_cast<float>(i->key_points[3].first), static_cast<float>(i->key_points[3].second)},
+                 {static_cast<float>(i->key_points[4].first), static_cast<float>(i->key_points[4].second)}};
             cv::Mat aligned_face;
             alignCrop(frame_meta->frame, face_keypoints, aligned_face);
             mats_to_infer.push_back(aligned_face); 

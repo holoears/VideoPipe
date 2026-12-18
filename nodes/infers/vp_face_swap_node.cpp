@@ -229,12 +229,12 @@ namespace vp_nodes {
     }
 
     cv::Mat vp_face_swap_node::align_crop(cv::Mat& src_img, std::vector<std::pair<int, int>>& kps, cv::Mat& aligned_image) {
-        float face_keypoints[5][2] = 
-            {{kps[0].first, kps[0].second}, 
-            {kps[1].first, kps[1].second}, 
-            {kps[2].first, kps[2].second},  
-            {kps[3].first, kps[3].second}, 
-            {kps[4].first, kps[4].second}};
+        float face_keypoints[5][2] =
+            {{static_cast<float>(kps[0].first), static_cast<float>(kps[0].second)},
+            {static_cast<float>(kps[1].first), static_cast<float>(kps[1].second)},
+            {static_cast<float>(kps[2].first), static_cast<float>(kps[2].second)},
+            {static_cast<float>(kps[3].first), static_cast<float>(kps[3].second)},
+            {static_cast<float>(kps[4].first), static_cast<float>(kps[4].second)}};
 
         cv::Mat warp_mat = get_similarity_transform_matrix(face_keypoints);
         cv::warpAffine(src_img, aligned_image, warp_mat, cv::Size(128, 128), cv::INTER_LINEAR);
