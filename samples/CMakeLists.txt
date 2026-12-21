@@ -42,6 +42,9 @@ target_link_libraries(message_broker_sample ${PROJECT_NAME})
 add_executable(multi_detectors_and_classifiers_sample "multi_detectors_and_classifiers_sample.cpp")
 target_link_libraries(multi_detectors_and_classifiers_sample ${PROJECT_NAME})
 
+add_executable(multi_src_gauge_recognize_sample "multi_src_gauge_recognize_sample.cpp")
+target_link_libraries(multi_src_gauge_recognize_sample ${PROJECT_NAME})
+
 add_executable(N-1-N_sample "N-1-N_sample.cpp")
 target_link_libraries(N-1-N_sample ${PROJECT_NAME})
 
