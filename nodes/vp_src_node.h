@@ -53,6 +53,9 @@ namespace vp_nodes {
         // speak signal to the pipeline (each node print some message such as current status)
         void speak();
 
+        // Checks whether the source node is active.
+        bool is_active();
+
         /* Debug API */
         // record video signal to pipeline, start recording video when vp_record_node(if exists) receive the signal.
         // it is a debug api since record signal is usually generated automatically inside pipe(not by users outside pipe).

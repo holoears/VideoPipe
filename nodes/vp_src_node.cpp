@@ -54,9 +54,13 @@ namespace vp_nodes {
         this->push_meta(speak_control_meta);
     }
 
-     vp_node_type vp_src_node::node_type() {
-         return vp_node_type::SRC;
-     }
+    bool vp_src_node::is_active() { 
+        return gate.is_open(); 
+    }
+
+    vp_node_type vp_src_node::node_type() {
+        return vp_node_type::SRC;
+    }
 
     int vp_src_node::get_original_fps() const {
         return original_fps;
