@@ -67,6 +67,7 @@ project "VideoPipe"
            "swscale",
            "swresample",
            "avutil",
+           "stdc++fs"
        }
 
        buildoptions { "-pthread" }
