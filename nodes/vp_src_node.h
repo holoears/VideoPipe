@@ -1,3 +1,8 @@
+/*
+ * Modified by holoears in 2026.
+ * Add is_active() method.
+ */
+
 #pragma once
 
 #include "vp_node.h"
@@ -52,6 +57,9 @@ namespace vp_nodes {
         void stop();
         // speak signal to the pipeline (each node print some message such as current status)
         void speak();
+
+        // Checks whether the source node is active.
+        bool is_active();
 
         /* Debug API */
         // record video signal to pipeline, start recording video when vp_record_node(if exists) receive the signal.

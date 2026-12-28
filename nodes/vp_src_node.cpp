@@ -1,3 +1,7 @@
+/*
+ * Modified by holoears in 2026.
+ * Add is_active() method.
+ */
 
 #include <memory>
 #include "vp_src_node.h"
@@ -52,6 +56,10 @@ namespace vp_nodes {
     void vp_src_node::speak() {
         auto speak_control_meta = std::make_shared<vp_objects::vp_control_meta>(vp_objects::vp_control_type::SPEAK, this->channel_index);
         this->push_meta(speak_control_meta);
+    }
+
+    bool vp_src_node::is_active() { 
+        return gate.is_open(); 
     }
 
      vp_node_type vp_src_node::node_type() {
